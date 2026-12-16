@@ -122,6 +122,16 @@ class DailyPerformanceSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
+    def validate_market_rate(self, value):
+        if value < 0:
+            raise serializers.ValidationError("Market rate cannot be negative.")
+        return value
+
+    def validate_hire_rate(self, value):
+        if value < 0:
+            raise serializers.ValidationError("Hire rate cannot be negative.")
+        return value
+
     def validate(self, attrs):
 
         vessel = attrs.get(

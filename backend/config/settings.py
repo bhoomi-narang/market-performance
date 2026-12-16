@@ -29,7 +29,7 @@ DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 if not SECRET_KEY:
     raise ValueError("SECRET_KEY is missing from the .env file")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if host.strip()]
 
 
 # Application definition
